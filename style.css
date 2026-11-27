@@ -1,0 +1,233 @@
+body {
+  margin: 0;
+}
+
+.a-canvas {
+  cursor: default;
+}
+
+#ui {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font: 20px sans-serif;
+  text-align: center;
+  background: rgba(0,0,0,0.7);
+  padding: 12px 24px;
+  border-radius: 8px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#keypad {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: #222; padding: 30px; border-radius: 10px; border: 2px solid #555;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8); display: none; z-index: 40;
+  text-align: center; color: white; font-family: sans-serif;
+}
+
+#keypad h2 { margin-top: 0; font-size: 20px; color: #ccc; }
+
+#keypad input {
+  font-size: 24px; padding: 10px; width: 120px; text-align: center;
+  border-radius: 5px; border: none; letter-spacing: 5px; margin-bottom: 15px;
+}
+
+#keypad button#submitCode {
+  padding: 10px 20px; font-size: 16px; cursor: pointer; border-radius: 5px;
+  border: none; background: #7BC8A4; color: black; font-weight: bold; display: block; margin: 0 auto;
+}
+#keypad button#submitCode:hover { background: #5da784; }
+
+#closeKeypad {
+  position: absolute; top: 10px; right: 15px; background: transparent; 
+  color: #ff4c4c; font-size: 24px; padding: 0; border: none; cursor: pointer; font-weight: bold;
+}
+
+#codeError {
+  display: none;
+  color: #ff4c4c;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#postit {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%) rotate(-2deg);
+  background: #fdfd96;
+  color: #333;
+  padding: 40px;
+  width: 250px;
+  height: 250px;
+  font: 24px "Comic Sans MS", cursive, sans-serif;
+  text-align: center;
+  z-index: 30;
+  cursor: pointer;
+}
+
+#postit::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 25px;
+  background: rgba(255,255,255,0.6);
+}
+
+#postit::after {
+  content: "✖";
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  color: #888;
+  cursor: pointer;
+}
+
+#endingScreen,
+#failScreen,
+#introScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+  text-align: center;
+  color: #fff;
+}
+
+#introScreen {
+  display: flex;
+  background: rgba(0,0,0,0.95);
+  padding: 20px;
+  z-index: 60;
+}
+
+#endingScreen {
+  background: rgba(0,0,0,0.9);
+  z-index: 50;
+}
+
+#failScreen {
+  background: rgba(50,0,0,0.95);
+  z-index: 60;
+}
+
+#introScreen h1 {
+  color: #ffd700;
+}
+
+#introScreen p {
+  max-width: 600px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #ccc;
+}
+
+#endingScreen button,
+#introScreen button,
+#failScreen button {
+  margin-top: 20px;
+  padding: 15px 30px;
+  font-size: 20px;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+#endingScreen button {
+  background: #ffd700;
+  color: #000;
+}
+
+#introScreen button {
+  background: #7BC8A4;
+  color: #000;
+}
+
+#failScreen button {
+  background: #fff;
+  color: #000;
+}
+
+#failScreen h1 {
+  color: #ff4c4c;
+  font-size: 48px;
+}
+
+#timer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  color: #ff4c4c;
+  font: bold 32px monospace;
+  background: rgba(0,0,0,0.7);
+  padding: 10px 20px;
+  border: 2px solid #ff4c4c;
+  border-radius: 8px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+#wallpaper {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #f4f4f4;
+  color: #333;
+  padding: 30px;
+  border-radius: 10px;
+  border: 4px solid #ccc;
+  text-align: center;
+  z-index: 40;
+  width: 300px;
+}
+
+#wallpaper h2 {
+  margin-top: 0;
+  font-size: 20px;
+  color: #333;
+  border-bottom: 2px dashed #ccc;
+  padding-bottom: 10px;
+}
+
+.decoder {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+  font-size: 24px;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+.decoder span {
+  background: #e0e0e0;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+#closeWallpaper {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  color: #ff4c4c;
+  font-size: 24px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}

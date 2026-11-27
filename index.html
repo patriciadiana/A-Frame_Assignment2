@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Save the Lecture!</title>
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="introScreen" class="overlay">
+    <h1>The Lecture is in 2 Minutes!</h1>
+    <p>
+      You're the Professor. The TV won't connect without a code,
+      and you wrote it on a Post-it note that you dropped outside.
+      <br><br>
+      <em>Hurry up! The students are waiting!</em>
+    </p>
+    <button id="startBtn" type="button">Start Searching</button>
+  </div>
+
+  <div id="timer">2:00</div>
+  <div id="ui">Click the door to leave the classroom.</div>
+
+  <div id="keypad" class="popup">
+    <button id="closeKeypad" class="close-btn" type="button">✖</button>
+    <h2>Enter TV Code</h2>
+    <input type="text" id="codeInput" maxlength="4" placeholder="____" autocomplete="off">
+    <button id="submitCode" type="button">Connect</button>
+    <div id="codeError">Wrong code! Try again.</div>
+  </div>
+
+  <div id="postit">
+    <p>The Code:</p>
+    <h1>7382</h1>
+  </div>
+
+  <div id="wallpaper" class="popup">
+    <button id="closeWallpaper" class="close-btn" type="button">✖</button>
+    <h2>Decoder</h2>
+    <div class="decoder">
+      <span>1 = M</span><span>2 = O</span><span>3 = V</span>
+      <span>4 = R</span><span>5 = A</span><span>6 = P</span>
+      <span>7 = T</span><span>8 = G</span><span>9 = K</span>
+    </div>
+  </div>
+
+  <div id="endingScreen" class="overlay end-screen">
+    <h1>You connected the TV!</h1>
+    <p>The lecture can begin.</p>
+    <button class="restart" type="button">Play Again</button>
+  </div>
+
+  <div id="failScreen" class="overlay end-screen">
+    <h1>You ran out of time!</h1>
+    <p>The students are disappointed.</p>
+    <button class="restart" type="button">Try Again</button>
+  </div>
+
+  <a-scene>
+    <a-camera id="camera" position="0 1.6 0" cursor="rayOrigin: mouse"></a-camera>
+    <a-sky id="sky" src="./401.jpg"></a-sky>
+
+    <a-plane id="wallpaperPoint" position="9 2.2 0" width="2" height="2.5"
+             color="#fff" opacity="0" rotation="0 -90 0"></a-plane>
+
+    <a-plane id="doorPoint" position="13 2 -5" width="8.5" height="4.5"
+             color="#f00" opacity="0" look-at="#camera"></a-plane>
+
+    <a-plane id="backInsidePoint" position="1.5 2 -10" width="1" height="1"
+             color="#00f" opacity="0" look-at="#camera" visible="false"></a-plane>
+
+    <a-plane id="keypadPoint" position="3 2.3 -5" width="3" height="2"
+             color="#0f0" opacity="0" look-at="#camera" visible="false"></a-plane>
+
+    <a-plane id="groundPostitPlane" position="18 0.2 7" rotation="-90 0 0"
+             width="1" height="1" color="#fdfd96" visible="false"></a-plane>
+  </a-scene>
+
+  <script src="game.js"></script>
+</body>
+</html>
